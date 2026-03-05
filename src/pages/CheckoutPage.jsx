@@ -15,15 +15,15 @@ function OrderConfirmation({ orderNum }) {
           <polyline points="20 6 9 17 4 12"/>
         </svg>
       </div>
-      <h2 className="display-heading text-5xl text-zinc-950 mb-3">ORDER PLACED!</h2>
+      <h2 className="display-heading text-5xl text-near-black mb-3">ORDER PLACED!</h2>
       <p className="text-zinc-400 font-body text-sm leading-relaxed mb-2">
         Thank you for your order. A confirmation has been sent to your email.
       </p>
-      <p className="text-zinc-950 font-body font-semibold text-sm mb-8">
+      <p className="text-near-black font-body font-semibold text-sm mb-8">
         Order #{orderNum}
       </p>
       <Link to="/shop">
-        <button className="btn-coral text-xs tracking-[0.15em] uppercase px-8 py-4">
+        <button className="btn-accent text-xs tracking-[0.15em] uppercase px-8 py-4">
           <span>Continue Shopping</span>
         </button>
       </Link>
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
     return (
       <main className="pt-32 min-h-screen flex flex-col items-center justify-center">
         <p className="text-zinc-400 font-body text-sm mb-4">Your cart is empty.</p>
-        <Link to="/shop" className="btn-coral text-xs tracking-[0.15em] uppercase px-8 py-4"><span>Shop Now</span></Link>
+        <Link to="/shop" className="btn-accent text-xs tracking-[0.15em] uppercase px-8 py-4"><span>Shop Now</span></Link>
       </main>
     )
   }
@@ -86,13 +86,13 @@ export default function CheckoutPage() {
       <div className="max-w-[1200px] mx-auto px-6">
         {/* Header */}
         <div className="mb-10">
-          <Link to="/cart" className="text-[10px] font-body font-semibold tracking-[0.2em] uppercase text-zinc-400 hover:text-zinc-950 transition-colors flex items-center gap-2 mb-4">
+          <Link to="/cart" className="text-[10px] font-body font-semibold tracking-[0.2em] uppercase text-zinc-400 hover:text-near-black transition-colors flex items-center gap-2 mb-4">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
             Back to Cart
           </Link>
-          <h1 className="display-heading text-7xl text-zinc-950">CHECKOUT</h1>
+          <h1 className="display-heading text-7xl text-near-black">CHECKOUT</h1>
         </div>
 
         {/* Steps */}
@@ -100,11 +100,11 @@ export default function CheckoutPage() {
           {['Your Info', 'Payment'].map((s, i) => (
             <div key={s} className="flex items-center gap-3">
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                step > i + 1 ? 'bg-green-500 text-white' : step === i + 1 ? 'bg-zinc-950 text-white' : 'bg-zinc-200 text-zinc-400'
+                step > i + 1 ? 'bg-green-500 text-white' : step === i + 1 ? 'bg-near-black text-white' : 'bg-zinc-200 text-zinc-400'
               }`}>
                 {step > i + 1 ? '✓' : i + 1}
               </span>
-              <span className={`text-xs font-body font-semibold tracking-wide uppercase ${step === i + 1 ? 'text-zinc-950' : 'text-zinc-400'}`}>{s}</span>
+              <span className={`text-xs font-body font-semibold tracking-wide uppercase ${step === i + 1 ? 'text-near-black' : 'text-zinc-400'}`}>{s}</span>
             </div>
           ))}
         </div>
@@ -114,7 +114,7 @@ export default function CheckoutPage() {
           <div>
             {step === 1 && (
               <div>
-                <h2 className="text-lg font-body font-semibold text-zinc-950 mb-6">Contact & Shipping</h2>
+                <h2 className="text-lg font-body font-semibold text-near-black mb-6">Contact & Shipping</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
                     { name: 'firstName', label: 'First Name', placeholder: 'First name', cols: 1 },
@@ -159,7 +159,7 @@ export default function CheckoutPage() {
 
                 <button
                   onClick={() => setStep(2)}
-                  className="btn-coral w-full justify-center mt-8 text-xs tracking-[0.15em] uppercase py-4"
+                  className="btn-accent w-full justify-center mt-8 text-xs tracking-[0.15em] uppercase py-4"
                 >
                   <span>Continue to Payment</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -172,7 +172,7 @@ export default function CheckoutPage() {
             {step === 2 && (
               <form onSubmit={handlePayment}>
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-lg font-body font-semibold text-zinc-950">Payment</h2>
+                  <h2 className="text-lg font-body font-semibold text-near-black">Payment</h2>
                   <button type="button" onClick={() => setStep(1)}
                     className="text-xs font-body text-zinc-400 underline">Edit info</button>
                 </div>
@@ -200,15 +200,15 @@ export default function CheckoutPage() {
                     <div className="grid grid-cols-3 gap-3">
                       <div className="col-span-3">
                         <label className="block text-[9px] text-zinc-400 font-body tracking-wider uppercase mb-1.5">Card Number</label>
-                        <input type="text" placeholder="4242 4242 4242 4242" className="w-full bg-transparent text-sm font-body text-zinc-950 placeholder-zinc-300 focus:outline-none" />
+                        <input type="text" placeholder="4242 4242 4242 4242" className="w-full bg-transparent text-sm font-body text-near-black placeholder-zinc-300 focus:outline-none" />
                       </div>
                       <div className="col-span-2">
                         <label className="block text-[9px] text-zinc-400 font-body tracking-wider uppercase mb-1.5">Expiry</label>
-                        <input type="text" placeholder="MM / YY" className="w-full bg-transparent text-sm font-body text-zinc-950 placeholder-zinc-300 focus:outline-none" />
+                        <input type="text" placeholder="MM / YY" className="w-full bg-transparent text-sm font-body text-near-black placeholder-zinc-300 focus:outline-none" />
                       </div>
                       <div>
                         <label className="block text-[9px] text-zinc-400 font-body tracking-wider uppercase mb-1.5">CVC</label>
-                        <input type="text" placeholder="123" className="w-full bg-transparent text-sm font-body text-zinc-950 placeholder-zinc-300 focus:outline-none" />
+                        <input type="text" placeholder="123" className="w-full bg-transparent text-sm font-body text-near-black placeholder-zinc-300 focus:outline-none" />
                       </div>
                     </div>
                   </div>
@@ -224,7 +224,7 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={processing}
-                  className={`btn-coral w-full justify-center text-xs tracking-[0.15em] uppercase py-4 transition-opacity ${processing ? 'opacity-70' : ''}`}
+                  className={`btn-accent w-full justify-center text-xs tracking-[0.15em] uppercase py-4 transition-opacity ${processing ? 'opacity-70' : ''}`}
                 >
                   {processing ? (
                     <>
@@ -248,21 +248,21 @@ export default function CheckoutPage() {
 
           {/* Order summary sidebar */}
           <div className="bg-zinc-50 p-6 h-fit">
-            <h3 className="display-heading text-2xl text-zinc-950 mb-5">YOUR ORDER</h3>
+            <h3 className="display-heading text-2xl text-near-black mb-5">YOUR ORDER</h3>
             <div className="space-y-4 mb-5">
               {items.map(item => (
                 <div key={item.key} className="flex gap-3">
                   <div className="relative w-14 h-16 flex-shrink-0">
                     <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" loading="lazy" />
-                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-zinc-950 text-white text-[9px] rounded-full flex items-center justify-center font-bold">
+                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-near-black text-white text-[9px] rounded-full flex items-center justify-center font-bold">
                       {item.quantity}
                     </span>
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-body font-semibold text-zinc-950 leading-tight">{item.product.name}</p>
+                    <p className="text-xs font-body font-semibold text-near-black leading-tight">{item.product.name}</p>
                     <p className="text-[10px] font-body text-zinc-400 mt-0.5">{item.size} · {item.color}</p>
                   </div>
-                  <span className="text-xs font-body font-semibold text-zinc-950">{formatPrice(item.product.price * item.quantity)}</span>
+                  <span className="text-xs font-body font-semibold text-near-black">{formatPrice(item.product.price * item.quantity)}</span>
                 </div>
               ))}
             </div>
@@ -276,7 +276,7 @@ export default function CheckoutPage() {
                 <span>Shipping</span>
                 <span className={shipping === 0 ? 'text-green-600 font-semibold' : ''}>{shipping === 0 ? 'FREE' : formatPrice(shipping)}</span>
               </div>
-              <div className="flex justify-between font-bold text-zinc-950 pt-2 border-t border-zinc-200 text-base">
+              <div className="flex justify-between font-bold text-near-black pt-2 border-t border-zinc-200 text-base">
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>

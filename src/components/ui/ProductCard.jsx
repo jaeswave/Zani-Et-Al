@@ -68,7 +68,7 @@ export default function ProductCard({ product }) {
         <div className="card-overlay absolute bottom-0 left-0 right-0 p-4">
           <button
             onClick={handleQuickAdd}
-            className="w-full bg-zinc-950 text-white text-xs font-body font-semibold tracking-[0.15em] uppercase py-3 hover:bg-coral-500 transition-colors duration-200"
+            className="w-full bg-near-black text-white text-xs font-body font-semibold tracking-[0.15em] uppercase py-3 hover:bg-accent transition-colors duration-200"
             style={{ '--tw-bg-opacity': 1 }}
           >
             Quick Add
@@ -79,7 +79,7 @@ export default function ProductCard({ product }) {
       {/* Info */}
       <div className="px-0.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-body font-medium text-zinc-950 text-sm leading-snug group-hover:text-coral-500 transition-colors duration-200">
+          <h3 className="font-body font-medium text-near-black text-sm leading-snug group-hover:text-accent transition-colors duration-200">
             {product.name}
           </h3>
           <div className="text-right flex-shrink-0">
@@ -88,7 +88,7 @@ export default function ProductCard({ product }) {
                 {formatPrice(product.originalPrice)}
               </span>
             )}
-            <span className={`font-body font-semibold text-sm ${product.originalPrice ? 'text-coral-500' : 'text-zinc-950'}`}>
+            <span className={`font-body font-semibold text-sm ${product.originalPrice ? 'text-accent' : 'text-near-black'}`}>
               {formatPrice(product.price)}
             </span>
           </div>

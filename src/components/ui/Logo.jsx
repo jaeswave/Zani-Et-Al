@@ -9,7 +9,7 @@ export default function ZanisLogo({ size = 'md', light = false, className = '' }
     xl: { text: 72, sub: 18, gap: 14 },
   }
   const s = sizes[size] || sizes.md
-  const color = light ? '#fafafa' : '#0a0a0a'
+  const color = light ? '#FAF8F5' : '#1A1118'
   const totalW = s.text * 5.2
   const totalH = s.text + s.gap + s.sub + 4
 
@@ -23,7 +23,7 @@ export default function ZanisLogo({ size = 'md', light = false, className = '' }
       aria-label="Zani's Et Al"
     >
       {/* Coral accent dot — the "mark" */}
-      <circle cx={totalW - 4} cy={4} r={4} fill="#e8522a" />
+      <circle cx={totalW - 4} cy={4} r={4} fill="#7C3D52" />
       
       {/* Main wordmark: ZANI'S */}
       <text
@@ -58,7 +58,7 @@ export default function ZanisLogo({ size = 'md', light = false, className = '' }
         y={s.text + s.gap / 2}
         width={s.text * 1.5}
         height="1.5"
-        fill="#e8522a"
+        fill="#7C3D52"
         opacity="0.85"
       />
     </svg>

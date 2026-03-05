@@ -18,11 +18,11 @@ export default function CartDrawer() {
       />
 
       {/* Drawer */}
-      <div className={`fixed top-0 right-0 h-full w-full max-w-[420px] bg-[#fafafa] z-50 flex flex-col shadow-2xl cart-drawer ${isOpen ? 'open' : ''}`}>
+      <div className={`fixed top-0 right-0 h-full w-full max-w-[420px] bg-[#FAF8F5] z-50 flex flex-col shadow-2xl cart-drawer ${isOpen ? 'open' : ''}`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-zinc-100">
-          <h2 className="display-heading text-2xl text-zinc-950">YOUR BAG</h2>
-          <button onClick={closeCart} className="text-zinc-400 hover:text-zinc-950 transition-colors">
+          <h2 className="display-heading text-2xl text-near-black">YOUR BAG</h2>
+          <button onClick={closeCart} className="text-zinc-400 hover:text-near-black transition-colors">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -40,7 +40,7 @@ export default function CartDrawer() {
               </svg>
               <p className="text-zinc-400 font-body text-sm tracking-wide">Your bag is empty</p>
               <button onClick={closeCart}>
-                <Link to="/shop" className="btn-coral text-xs tracking-widest uppercase px-6 py-3">
+                <Link to="/shop" className="btn-accent text-xs tracking-widest uppercase px-6 py-3">
                   <span>Shop Now</span>
                 </Link>
               </button>
@@ -59,19 +59,19 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex-1 flex flex-col justify-between py-1">
                     <div>
-                      <h4 className="font-body font-semibold text-sm text-zinc-950 leading-tight">{item.product.name}</h4>
+                      <h4 className="font-body font-semibold text-sm text-near-black leading-tight">{item.product.name}</h4>
                       <p className="text-zinc-400 text-xs mt-0.5 font-body">{item.size} · {item.color}</p>
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3 border border-zinc-200">
                         <button
                           onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                          className="w-7 h-7 flex items-center justify-center text-zinc-500 hover:text-zinc-950 transition-colors text-lg leading-none"
+                          className="w-7 h-7 flex items-center justify-center text-zinc-500 hover:text-near-black transition-colors text-lg leading-none"
                         >−</button>
                         <span className="text-xs font-semibold w-4 text-center font-body">{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                          className="w-7 h-7 flex items-center justify-center text-zinc-500 hover:text-zinc-950 transition-colors text-lg leading-none"
+                          className="w-7 h-7 flex items-center justify-center text-zinc-500 hover:text-near-black transition-colors text-lg leading-none"
                         >+</button>
                       </div>
                       <div className="flex items-center gap-3">
@@ -98,11 +98,11 @@ export default function CartDrawer() {
           <div className="px-6 py-6 border-t border-zinc-100">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs text-zinc-400 font-body uppercase tracking-widest">Subtotal</span>
-              <span className="text-xl font-display text-zinc-950">{formatPrice(total)}</span>
+              <span className="text-xl font-display text-near-black">{formatPrice(total)}</span>
             </div>
             <p className="text-zinc-400 text-xs font-body mb-5">Shipping & taxes calculated at checkout</p>
             <Link to="/checkout" onClick={closeCart}>
-              <button className="btn-coral w-full justify-center text-xs tracking-[0.15em] uppercase">
+              <button className="btn-accent w-full justify-center text-xs tracking-[0.15em] uppercase">
                 <span>Checkout</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7"/>

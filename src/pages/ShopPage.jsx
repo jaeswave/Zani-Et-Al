@@ -26,7 +26,7 @@ export default function ShopPage() {
     if (cat) setSelectedCategory(cat)
   }, [searchParams])
 
-  const categories = ['All', 'T-Shirts', 'Sweatshirts', 'Hoodies']
+  const categories = ['All', 'T-Shirts', 'Sweatshirts', 'Hoodies', 'Accessories']
 
   const filtered = useMemo(() => {
     let items = [...PRODUCTS]
@@ -61,11 +61,11 @@ export default function ShopPage() {
   return (
     <main className="pt-24 md:pt-32 min-h-screen">
       {/* Header */}
-      <div className="max-w-[1400px] mx-auto px-6 mb-10">
+      <div className="container-safe mb-10">
         <div className="flex items-end justify-between">
           <div>
-            <span className="text-[10px] font-body font-semibold tracking-[0.25em] uppercase text-coral-500">Zani's Et Al</span>
-            <h1 className="display-heading text-7xl md:text-9xl text-zinc-950 mt-1">
+            <span className="text-[10px] font-body font-semibold tracking-[0.25em] uppercase text-accent">Zani's Et Al</span>
+            <h1 className="display-heading text-7xl md:text-9xl text-near-black mt-1">
               {selectedCategory === 'All' ? 'SHOP' : selectedCategory.toUpperCase()}
             </h1>
           </div>
@@ -73,7 +73,7 @@ export default function ShopPage() {
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-6">
+      <div className="container-safe">
         {/* Filter bar */}
         <div className="flex flex-wrap items-center gap-3 pb-8 border-b border-zinc-100 mb-8">
           {/* Category pills */}
@@ -84,8 +84,8 @@ export default function ShopPage() {
                 onClick={() => { setSelectedCategory(cat); setPage(1) }}
                 className={`px-4 py-2 text-xs font-body font-semibold tracking-[0.12em] uppercase transition-all duration-200 ${
                   selectedCategory === cat
-                    ? 'bg-zinc-950 text-white'
-                    : 'border border-zinc-200 text-zinc-500 hover:border-zinc-950 hover:text-zinc-950'
+                    ? 'bg-near-black text-white'
+                    : 'border border-zinc-200 text-zinc-500 hover:border-near-black hover:text-near-black'
                 }`}
               >
                 {cat}
@@ -98,21 +98,21 @@ export default function ShopPage() {
           {/* Filter toggle */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs font-body font-semibold tracking-[0.12em] uppercase text-zinc-500 hover:text-zinc-950 transition-colors border border-zinc-200 px-4 py-2 hover:border-zinc-950"
+            className="flex items-center gap-2 text-xs font-body font-semibold tracking-[0.12em] uppercase text-zinc-500 hover:text-near-black transition-colors border border-zinc-200 px-4 py-2 hover:border-near-black"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="4" y1="6" x2="20" y2="6"/>
               <line x1="8" y1="12" x2="20" y2="12"/>
               <line x1="12" y1="18" x2="20" y2="18"/>
             </svg>
-            Filters {selectedSizes.length > 0 && <span className="bg-coral-500 text-white w-4 h-4 rounded-full text-[9px] flex items-center justify-center">{selectedSizes.length}</span>}
+            Filters {selectedSizes.length > 0 && <span className="bg-accent text-white w-4 h-4 rounded-full text-[9px] flex items-center justify-center">{selectedSizes.length}</span>}
           </button>
 
           {/* Sort */}
           <select
             value={sort}
             onChange={e => setSort(e.target.value)}
-            className="text-xs font-body font-semibold tracking-[0.1em] uppercase text-zinc-500 border border-zinc-200 px-4 py-2 bg-white hover:border-zinc-950 focus:outline-none transition-colors cursor-pointer"
+            className="text-xs font-body font-semibold tracking-[0.1em] uppercase text-zinc-500 border border-zinc-200 px-4 py-2 bg-white hover:border-near-black focus:outline-none transition-colors cursor-pointer"
           >
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
@@ -131,8 +131,8 @@ export default function ShopPage() {
                     onClick={() => toggleSize(s)}
                     className={`w-10 h-10 text-xs font-body font-semibold tracking-wide transition-all ${
                       selectedSizes.includes(s)
-                        ? 'bg-zinc-950 text-white'
-                        : 'border border-zinc-200 text-zinc-500 hover:border-zinc-950'
+                        ? 'bg-near-black text-white'
+                        : 'border border-zinc-200 text-zinc-500 hover:border-near-black'
                     }`}
                   >
                     {s}
@@ -149,7 +149,7 @@ export default function ShopPage() {
                 type="range" min={0} max={200} step={5}
                 value={priceRange[1]}
                 onChange={e => setPriceRange([0, Number(e.target.value)])}
-                className="w-full accent-zinc-950"
+                className="w-full accent-near-black"
               />
               <div className="flex justify-between text-xs text-zinc-400 font-body mt-1">
                 <span>$0</span><span>$200+</span>
@@ -163,13 +163,13 @@ export default function ShopPage() {
           <div className="text-center py-24">
             <p className="text-zinc-400 font-body text-sm">No products found. Try adjusting your filters.</p>
             <button onClick={() => { setSelectedCategory('All'); setSelectedSizes([]); setPriceRange([0, 200]) }}
-              className="mt-4 text-xs font-body font-semibold underline text-zinc-950">
+              className="mt-4 text-xs font-body font-semibold underline text-near-black">
               Clear All Filters
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {paginated.map((product, i) => (
                 <div
                   key={product.id}
