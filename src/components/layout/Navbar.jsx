@@ -61,7 +61,7 @@ export default function Navbar() {
                 className={`text-xs font-body font-semibold tracking-[0.18em] uppercase transition-colors duration-200 relative group ${linkColor}`}>
                 {label}
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px transition-all duration-300 group-hover:w-full"
-                  style={{ background: 'var(--accent)' }} />
+                  style={{ background: 'var(--orange)' }} />
               </Link>
             ))}
           </div>
@@ -85,7 +85,7 @@ export default function Navbar() {
               </svg>
               {itemCount > 0 && (
                 <span className="absolute -top-2 -right-2 w-4 h-4 text-white text-[9px] font-bold rounded-full flex items-center justify-center"
-                  style={{ background: 'var(--accent)' }}>
+                  style={{ background: 'var(--orange)' }}>
                   {itemCount > 9 ? '9+' : itemCount}
                 </span>
               )}
